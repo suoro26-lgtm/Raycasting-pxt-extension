@@ -50,6 +50,7 @@ namespace Render {
         //sprites & accessories
         sprSelf: Sprite
         sprites: Sprite[] = []
+        spriteBillboard: boolean[] = []
         sprites2D: Sprite[] = []
         spriteParticles: particles.ParticleSource[] = []
         spriteLikes: SpriteLike[] = []
@@ -818,7 +819,9 @@ public getTargetTile(maxDistance: number = 4): tiles.Location {
         registerOnSpriteDirectionUpdate(handler: (spr: Sprite, dir: number) => void) {
             this.onSpriteDirectionUpdateHandler = handler
         }
-
+        setSpriteBillboard(sprite: Sprite, enabled: boolean) {
+    this.spriteBillboard[sprite.id] = enabled
+}
         drawSprite(spr: Sprite, index: number, transformX: number, transformY: number, myAngle: number) {
             const spriteScreenX = Math.ceil((SWHalf) * (1 - transformX / transformY)) - this.cameraOffsetX;
             const spriteScreenHalfWidth = Math.idiv((spr._width as any as number) / this.tilemapScaleSize / 2 * this.wallWidthInView, transformY)  //origin: (texSpr.width / 2 << fpx) / transformY / this.fov / 3 * 2 * 4
