@@ -429,7 +429,57 @@ namespace Render {
             this.planeX = tofpx(sin * this._fov)
             this.planeY = tofpx(cos * -this._fov)
         }
+public getTargetTile(maxDistance: number = 4): tiles.Location {
+    const rayDirX = this.dirXFpx
+    const rayDirY = this.dirYFpx
 
+    const posX = this.xFpx
+    const posY = this.yFpx
+
+    let mapX = posX >> fpx
+    let mapY = posY >> fpx
+
+    let sideDistX = 0
+    let sideDistY = 0
+
+    const deltaDistX = rayDirX == 0 ? 2147483647 : Math.abs(Math.idiv(one2, rayDirX))
+    const deltaDistY = rayDirY == 0 ? 2147483647 : Math.abs(Math.idiv(one2, rayDirY))
+
+    let stepX = rayDirX < 0 ? -1 : 1
+    let stepY = rayDirY < 0 ? -1 : 1
+
+    if (rayDirX < 0) {
+        sideDistX = ((posX - (mapX << fpx)) * deltaDistX) >> fpx
+    } else {
+        sideDistX = (((mapX << fpx) + one - posX) * deltaDistX) >> fpx
+    }
+
+    if (rayDirY < 0) {
+        sideDistY = ((posY - (mapY << fpx)) * deltaDistY) >> fpx
+    } else {
+        sideDistY = (((mapY << fpx) + one - posY) * deltaDistY) >> fpx
+    }
+
+    const maxDist = maxDistance * one
+
+    while (true) {
+        if (sideDistX < sideDistY) {
+            if (sideDistX > maxDist) return null
+            sideDistX += deltaDistX
+            mapX += stepX
+        } else {
+            if (sideDistY > maxDist) return null
+            sideDistY += deltaDistY
+            mapY += stepY
+        }
+
+        if (this.map.isOutsideMap(mapX, mapY)) return null
+
+        if (this.map.isWall(mapX, mapY)) {
+            return tiles.getTileLocation(mapX, mapY)
+        }
+    }
+}
         //todo, pre-drawn dirctional image
         public updateSelfImage() {
             const img = this.sprSelf.image
