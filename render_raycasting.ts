@@ -589,6 +589,16 @@ public getTargetTile(maxDistance: number = 4): tiles.Location {
             let backgroundOffset = (this._angle / Math.PI * speed) % 1  // range -1..1
             if (backgroundOffset < 0) backgroundOffset++  // range 0..1
             backgroundOffset *= SW    // range 0..screenwidth
+            
+// SKY
+for (let y = 0; y < SHHalf; y++) {
+    for (let x = 0; x < SW; x++) {
+        let backX = (backgroundOffset + x) % SW
+        let c = sc.background.image.getPixel(backX, y)
+        this.tempScreen.setPixel(x, y, c)
+    }
+}
+
 
             //floor
             for (let y = 60; y < SH; y++) {
