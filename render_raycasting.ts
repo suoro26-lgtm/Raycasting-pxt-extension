@@ -656,13 +656,22 @@ for (let y = 0; y < SHHalf; y++) {
                         let tx = (16 * (ceilingX - cellX)) & 15;
                         let ty = (16 * (ceilingY - cellY)) & 15;
 
-                        let tileType = this.ceilingMap.getTile(cellX, cellY);
-                        let ceilingTex = this.ceilingTextures[tileType];
-                        ceilingX += ceilingStepX;
-                        ceilingY += ceilingStepY;
+                        
+let tileType = this.ceilingMap.getTile(cellX, cellY);
 
-                        let c = ceilingTex.getPixel(tx, ty);
-                        this.tempScreen.setPixel(x, y, c);
+if (tileType != 0) {
+    let ceilingTex = this.ceilingTextures[tileType];
+    let c = ceilingTex.getPixel(tx, ty);
+    this.tempScreen.setPixel(x, y, c);
+} else {
+    let backX = (backgroundOffset + x) % SW;
+    let c = sc.background.image.getPixel(backX, y);
+    this.tempScreen.setPixel(x, y, c);
+}
+
+ceilingX += ceilingStepX;
+ceilingY += ceilingStepY;
+
                     }
                 }
             }
