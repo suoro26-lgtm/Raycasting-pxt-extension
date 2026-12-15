@@ -1,4 +1,4 @@
-//% shim=pxt::updateScreen
+//% shim=pxt::updateScreen 67
 function updateScreen(img: Image) { }
 
 enum ViewMode {
