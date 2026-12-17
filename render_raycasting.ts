@@ -894,7 +894,58 @@ ceilingY += ceilingStepY;
         registerOnSpriteDirectionUpdate(handler: (spr: Sprite, dir: number) => void) {
             this.onSpriteDirectionUpdateHandler = handler
         }
-        
+    drawFixedSprite(
+    spr: Sprite,
+    transformX: number,
+    transformY: number
+) {
+    const angle = this.spriteFixedAngle[spr.id] || 0
+
+    const halfWidth =
+        (spr._width as any as number) /
+        this.tilemapScaleSize / 2
+
+    const centerX = this.sprXFx8(spr)
+    const centerY = this.sprYFx8(spr)
+
+    const leftX = centerX - Math.cos(angle) * halfWidth
+    const leftY = centerY - Math.sin(angle) * halfWidth
+
+    const rightX = centerX + Math.cos(angle) * halfWidth
+    const rightY = centerY + Math.sin(angle) * halfWidth
+            const invDet = one2 /
+        (this.planeX * this.dirYFpx - this.dirXFpx * this.planeY)
+
+    // Left endpoint
+    const leftRelX = leftX - this.xFpx
+    const leftRelY = leftY - this.yFpx
+
+    const leftTransformX =
+        invDet * (this.dirYFpx * leftRelX - this.dirXFpx * leftRelY) >> fpx
+
+    const leftTransformY =
+        invDet * (-this.planeY * leftRelX + this.planeX * leftRelY) >> fpx
+
+    // Right endpoint
+    const rightRelX = rightX - this.xFpx
+    const rightRelY = rightY - this.yFpx
+
+    const rightTransformX =
+        invDet * (this.dirYFpx * rightRelX - this.dirXFpx * rightRelY) >> fpx
+
+    const rightTransformY =
+        invDet * (-this.planeY * rightRelX + this.planeX * rightRelY) >> fpx
+
+    // Avoid projection behind the camera
+    if (leftTransformY <= 0 || rightTransformY <= 0) return
+
+    // Screen coordinates
+    const leftScreenX =
+        SWHalf * (1 - leftTransformX / leftTransformY) - this.cameraOffsetX
+
+    const rightScreenX =
+        SWHalf * (1 - rightTransformX / rightTransformY) - this.cameraOffsetX
+}
 setSpriteBillboard(sprite: Sprite, enabled: boolean) {
     this.spriteBillboard[sprite.id] = enabled
 }
