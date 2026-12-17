@@ -495,29 +495,28 @@ public getTargetTile(maxDistance: number = 4): tiles.Location {
         
 private collidesWithSolidSprites(x: number, y: number): boolean {
     for (const spr of this.sprites) {
-        // Ignorar sprites que no son sólidos
         if (!this.spriteSolid[spr.id]) continue
 
         const sx = this.sprXFx8(spr)
         const sy = this.sprYFx8(spr)
 
-        const halfW = spr.width / this.tilemapScaleSize / 2 * fpx_scale
-        const halfH = spr.height / this.tilemapScaleSize / 2 * fpx_scale
+        const collisionWidth = this.spriteCollisionWidth[spr.id] !== undefined
+            ? this.spriteCollisionWidth[spr.id]
+            : spr.width
+
+        const collisionHeight = this.spriteCollisionHeight[spr.id] !== undefined
+            ? this.spriteCollisionHeight[spr.id]
+            : spr.height
+
+        const halfW = collisionWidth / this.tilemapScaleSize / 2 * fpx_scale
+        const halfH = collisionHeight / this.tilemapScaleSize / 2 * fpx_scale
 
         const playerHalfW = this.sprSelf.width / this.tilemapScaleSize / 2 * fpx_scale
         const playerHalfH = this.sprSelf.height / this.tilemapScaleSize / 2 * fpx_scale
 
         if (
-            const collisionWidth = this.spriteCollisionWidth[spr.id] !== undefined
-    ? this.spriteCollisionWidth[spr.id]
-    : spr.width
-
-const collisionHeight = this.spriteCollisionHeight[spr.id] !== undefined
-    ? this.spriteCollisionHeight[spr.id]
-    : spr.height
-
-const halfW = collisionWidth / this.tilemapScaleSize / 2 * fpx_scale
-const halfH = collisionHeight / this.tilemapScaleSize / 2 * fpx_scale
+            Math.abs(x - sx) < halfW + playerHalfW &&
+            Math.abs(y - sy) < halfH + playerHalfH
         ) {
             return true
         }
