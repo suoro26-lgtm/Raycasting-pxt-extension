@@ -52,6 +52,8 @@ namespace Render {
         sprites: Sprite[] = []
         spriteBillboard: boolean[] = []
         spriteSolid: boolean[] = []
+        spriteCollisionWidth: number[] = []
+        spriteCollisionHeight: number[] = []
         sprites2D: Sprite[] = []
         spriteParticles: particles.ParticleSource[] = []
         spriteLikes: SpriteLike[] = []
@@ -506,8 +508,16 @@ private collidesWithSolidSprites(x: number, y: number): boolean {
         const playerHalfH = this.sprSelf.height / this.tilemapScaleSize / 2 * fpx_scale
 
         if (
-            Math.abs(x - sx) < halfW + playerHalfW &&
-            Math.abs(y - sy) < halfH + playerHalfH
+            const collisionWidth = this.spriteCollisionWidth[spr.id] !== undefined
+    ? this.spriteCollisionWidth[spr.id]
+    : spr.width
+
+const collisionHeight = this.spriteCollisionHeight[spr.id] !== undefined
+    ? this.spriteCollisionHeight[spr.id]
+    : spr.height
+
+const halfW = collisionWidth / this.tilemapScaleSize / 2 * fpx_scale
+const halfH = collisionHeight / this.tilemapScaleSize / 2 * fpx_scale
         ) {
             return true
         }
@@ -890,6 +900,10 @@ setSpriteBillboard(sprite: Sprite, enabled: boolean) {
 }
 setSpriteSolid(sprite: Sprite, solid: boolean) {
     this.spriteSolid[sprite.id] = solid
+}
+setSpriteCollisionSize(sprite: Sprite, width: number, height: number) {
+    this.spriteCollisionWidth[sprite.id] = Math.max(1, width)
+    this.spriteCollisionHeight[sprite.id] = Math.max(1, height)
 }
         drawSprite(spr: Sprite, index: number, transformX: number, transformY: number, myAngle: number) {
             const spriteScreenX = Math.ceil((SWHalf) * (1 - transformX / transformY)) - this.cameraOffsetX;
