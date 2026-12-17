@@ -8,7 +8,7 @@ enum RCSpriteAttribute {
  * A 2.5D Screen Render, using Raycasting algorithm
  **/
 //% color=#03AA74 weight=1 icon="\uf1b2" //cube f1b2 , fold f279
-//% groups='["Instance","Basic", "Dimension Z", "Animate", "Advanced"]'
+//% groups='["Instance","Basic", "Dimension Z", "Animate", "Advanced", "Sprites"]'
 //% block="3D Render"
 namespace Render {
     export enum attribute {
