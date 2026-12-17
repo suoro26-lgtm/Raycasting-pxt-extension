@@ -442,4 +442,27 @@ namespace Render {
     export function registerOnSpriteDirectionUpdateHandler(handler: (spr: Sprite, dir: number) => void) {
         raycastingRender.registerOnSpriteDirectionUpdate(handler)
     }
+    
+/**
+ * Enable or disable collisions for an individual sprite.
+ */
+//% blockId=rcRender_setSpriteSolid
+//% block="set sprite %spr=variables_get(mySprite) solid %solid"
+//% group="Sprites"
+//% weight=100
+export function setSpriteSolid(spr: Sprite, solid: boolean) {
+    raycastingRender.setSpriteSolid(spr, solid)
+}
+
+/**
+ * Set whether a sprite is rendered as a billboard.
+ */
+//% blockId=rcRender_setSpriteBillboard
+//% block="set sprite %spr=variables_get(mySprite) billboard %enabled"
+//% group="Sprites"
+//% weight=99
+export function setSpriteBillboard(spr: Sprite, enabled: boolean) {
+    raycastingRender.setSpriteBillboard(spr, enabled)
+}
+
 }
