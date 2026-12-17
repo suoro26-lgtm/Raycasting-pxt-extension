@@ -453,6 +453,16 @@ namespace Render {
 export function setSpriteSolid(spr: Sprite, solid: boolean) {
     raycastingRender.setSpriteSolid(spr, solid)
 }
+/**
+ * Set custom collision size for a sprite.
+ */
+//% blockId=rcRender_setSpriteCollisionSize
+//% block="set sprite %spr=variables_get(mySprite) collision width %width pixels height %height pixels"
+//% group="Sprites"
+//% weight=98
+export function setSpriteCollisionSize(spr: Sprite, width: number, height: number) {
+    raycastingRender.setSpriteCollisionSize(spr, width, height)
+}
 
 /**
  * Set whether a sprite is rendered as a billboard.
