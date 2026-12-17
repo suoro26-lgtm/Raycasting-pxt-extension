@@ -959,6 +959,84 @@ ceilingY += ceilingStepY;
 
     const rightScreenX =
         SWHalf * (1 - rightTransformX / rightTransformY) - this.cameraOffsetX
+// Ordenar extremos de izquierda a derecha
+let startX = leftScreenX
+let endX = rightScreenX
+let startDepth = leftTransformY
+let endDepth = rightTransformY
+let reverseTexture = false
+
+if (startX > endX) {
+    const tempX = startX
+    startX = endX
+    endX = tempX
+
+    const tempDepth = startDepth
+    startDepth = endDepth
+    endDepth = tempDepth
+
+    reverseTexture = true
+}
+const drawStartX = Math.max(0, Math.ceil(startX))
+const drawEndX = Math.min(SW - 1, Math.floor(endX))
+
+if (drawStartX > drawEndX) return
+const screenWidth = endX - startX
+
+if (screenWidth <= 0) return
+
+for (let x = drawStartX; x <= drawEndX; x++) {
+    const t = (x + 0.5 - startX) / screenWidth
+
+    const invDepth =
+        (1 - t) / startDepth + t / endDepth
+
+    if (invDepth <= 0) continue
+
+    const depth = 1 / invDepth
+
+    if (this.dist[x] <= depth) continue
+
+    let textureU = (t / endDepth) / invDepth
+
+    if (reverseTexture) {
+        textureU = 1 - textureU
+    }
+    const texSpr = spr
+
+const texX = Math.max(
+    0,
+    Math.min(texSpr.width - 1, Math.floor(textureU * texSpr.width))
+)
+const lineHeight = Math.idiv(this.wallHeightInView, depth)
+
+const drawStart = SHHalf + (
+    lineHeight *
+    ((this.viewZPos - this.spriteMotionZ[spr.id].p - spr._height) / this.tilemapScaleSize)
+    >> fpx
+)
+
+const spriteHeight = Math.idiv(
+    lineHeight * spr.height,
+    this.tilemapScaleSize
+)
+if (spriteHeight <= 0) continue
+
+helpers.imageBlit(
+    this.tempScreen,
+    x,
+    drawStart,
+    1,
+    spriteHeight,
+    texSpr,
+    texX,
+    0,
+    1,
+    texSpr.height,
+    true,
+    false
+)
+}
 }
 setSpriteBillboard(sprite: Sprite, enabled: boolean) {
     this.spriteBillboard[sprite.id] = enabled
