@@ -840,6 +840,11 @@ ceilingY += ceilingStepY;
         }
         setSpriteBillboard(sprite: Sprite, enabled: boolean) {
     this.spriteBillboard[sprite.id] = enabled
+            
+setSpriteSolid(sprite: Sprite, solid: boolean) {
+    sprite.setFlag(SpriteFlag.Ghost, !solid)
+}
+
 }
         drawSprite(spr: Sprite, index: number, transformX: number, transformY: number, myAngle: number) {
             const spriteScreenX = Math.ceil((SWHalf) * (1 - transformX / transformY)) - this.cameraOffsetX;
