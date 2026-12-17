@@ -995,7 +995,7 @@ for (let x = drawStartX; x <= drawEndX; x++) {
 
     const depth = 1 / invDepth
 
-    if (this.dist[x] <= depth) continue
+    if (this.dist[x] !== undefined && this.dist[x] <= depth) continue
 
     let textureU = (t / endDepth) / invDepth
 
