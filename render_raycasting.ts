@@ -1018,7 +1018,7 @@ const drawStart = SHHalf + (
 
 const spriteHeight =
     lineHeight * spr.height / this.tilemapScaleSize
-)
+
 if (spriteHeight <= 0) continue
 
 helpers.imageBlit(
