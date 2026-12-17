@@ -489,6 +489,31 @@ public getTargetTile(maxDistance: number = 4): tiles.Location {
             img.drawLine(arrowLength, arrowLength, arrowLength + this.dirX * arrowLength, arrowLength + this.dirY * arrowLength, 2)
             img.fillRect(arrowLength - 1, arrowLength - 1, 2, 2, 2)
         }
+        
+private collidesWithSolidSprites(x: number, y: number): boolean {
+    for (const spr of this.sprites) {
+        // Ignorar sprites que no son sólidos
+        if (spr.flags & SpriteFlag.Ghost) continue
+
+        const sx = this.sprXFx8(spr)
+        const sy = this.sprYFx8(spr)
+
+        const halfW = spr.width / this.tilemapScaleSize / 2
+        const halfH = spr.height / this.tilemapScaleSize / 2
+
+        const playerHalfW = this.sprSelf.width / this.tilemapScaleSize / 2
+        const playerHalfH = this.sprSelf.height / this.tilemapScaleSize / 2
+
+        if (
+            Math.abs(x - sx) < halfW + playerHalfW &&
+            Math.abs(y - sy) < halfH + playerHalfH
+        ) {
+            return true
+        }
+    }
+
+    return false
+}
 
         updateControls() {
             if (this.velocityAngle !== 0) {
@@ -501,9 +526,29 @@ public getTargetTile(maxDistance: number = 4): tiles.Location {
                 this.isWalking = true
                 const dy = controller.dy(this.velocity)
                 if (dy) {
-                    const nx = this.xFpx - Math.round(this.dirXFpx * dy)
-                    const ny = this.yFpx - Math.round(this.dirYFpx * dy)
-                    this.sprSelf.setPosition((nx * this.tilemapScaleSize / fpx_scale), (ny * this.tilemapScaleSize / fpx_scale))
+                    
+const currentX = this.xFpx
+const currentY = this.yFpx
+
+const nx = currentX - Math.round(this.dirXFpx * dy)
+const ny = currentY - Math.round(this.dirYFpx * dy)
+
+let finalX = nx
+let finalY = ny
+
+if (this.collidesWithSolidSprites(finalX, currentY)) {
+    finalX = currentX
+}
+
+if (this.collidesWithSolidSprites(finalX, finalY)) {
+    finalY = currentY
+}
+
+this.sprSelf.setPosition(
+    finalX * this.tilemapScaleSize / fpx_scale,
+    finalY * this.tilemapScaleSize / fpx_scale
+)
+
                 } else {
                     this.isWalking = false
                 }
