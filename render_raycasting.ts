@@ -1012,7 +1012,7 @@ const lineHeight = Math.idiv(this.wallHeightInView, depth)
 
 const drawStart = SHHalf + (
     lineHeight *
-    ((this.viewZPos - this.spriteMotionZ[spr.id].p - spr._height) / this.tilemapScaleSize)
+    ((this.viewZPos - this.spriteMotionZ[spr.id].p - (spr._height as any as number)) / this.tilemapScaleSize)
     >> fpx
 )
 
