@@ -657,7 +657,7 @@ for (let y = 0; y < SHHalf; y++) {
 
 
             //floor
-            for (let y = 60; y < SH; y++) {
+            for (let y = SHHalf + 1; y < SH; y++) {
                 let p = y - SHHalf;
                 let posZ = SH * this.viewZPos / this.tilemapScaleSize / fpx_scale;
                 let rowDistance = posZ / p;
