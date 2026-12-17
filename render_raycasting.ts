@@ -1002,7 +1002,7 @@ for (let x = drawStartX; x <= drawEndX; x++) {
     if (reverseTexture) {
         textureU = 1 - textureU
     }
-    const texSpr = spr
+    const texSpr = spr.image
 
 const texX = Math.max(
     0,
@@ -1016,9 +1016,8 @@ const drawStart = SHHalf + (
     >> fpx
 )
 
-const spriteHeight = Math.idiv(
-    lineHeight * spr.height,
-    this.tilemapScaleSize
+const spriteHeight =
+    lineHeight * spr.height / this.tilemapScaleSize
 )
 if (spriteHeight <= 0) continue
 
