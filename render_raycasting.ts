@@ -499,11 +499,11 @@ private collidesWithSolidSprites(x: number, y: number): boolean {
         const sx = this.sprXFx8(spr)
         const sy = this.sprYFx8(spr)
 
-        const halfW = spr.width / this.tilemapScaleSize / 2
-        const halfH = spr.height / this.tilemapScaleSize / 2
+        const halfW = spr.width / this.tilemapScaleSize / 2 * fpx_scale
+        const halfH = spr.height / this.tilemapScaleSize / 2 * fpx_scale
 
-        const playerHalfW = this.sprSelf.width / this.tilemapScaleSize / 2
-        const playerHalfH = this.sprSelf.height / this.tilemapScaleSize / 2
+        const playerHalfW = this.sprSelf.width / this.tilemapScaleSize / 2 * fpx_scale
+        const playerHalfH = this.sprSelf.height / this.tilemapScaleSize / 2 * fpx_scale
 
         if (
             Math.abs(x - sx) < halfW + playerHalfW &&
