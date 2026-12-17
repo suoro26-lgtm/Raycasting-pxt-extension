@@ -51,6 +51,7 @@ namespace Render {
         sprSelf: Sprite
         sprites: Sprite[] = []
         spriteBillboard: boolean[] = []
+        spriteFixedAngle: number[] = []
         spriteSolid: boolean[] = []
         spriteCollisionWidth: number[] = []
         spriteCollisionHeight: number[] = []
@@ -896,6 +897,9 @@ ceilingY += ceilingStepY;
         
 setSpriteBillboard(sprite: Sprite, enabled: boolean) {
     this.spriteBillboard[sprite.id] = enabled
+}
+setSpriteFixedAngle(sprite: Sprite, angle: number) {
+    this.spriteFixedAngle[sprite.id] = angle * Math.PI / 180
 }
 setSpriteSolid(sprite: Sprite, solid: boolean) {
     this.spriteSolid[sprite.id] = solid
