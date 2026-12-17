@@ -882,7 +882,21 @@ ceilingY += ceilingStepY;
                 }).forEach((spr, index) => {
                     //debug
                     // this.tempScreen.print([spr.id,Math.roundWithPrecision(angle[spr.id],3)].join(), 0, index * 10 + 10,9)
-                    this.drawSprite(spr, index, this.transformX[spr.id], this.transformY[spr.id], this.angleSelfToSpr[spr.id])
+                    if (this.spriteBillboard[spr.id] === false) {
+    this.drawFixedSprite(
+        spr,
+        this.transformX[spr.id],
+        this.transformY[spr.id]
+    )
+} else {
+    this.drawSprite(
+        spr,
+        index,
+        this.transformX[spr.id],
+        this.transformY[spr.id],
+        this.angleSelfToSpr[spr.id]
+    )
+}
                 })
 
             //debug
