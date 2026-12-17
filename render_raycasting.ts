@@ -838,12 +838,15 @@ ceilingY += ceilingStepY;
         registerOnSpriteDirectionUpdate(handler: (spr: Sprite, dir: number) => void) {
             this.onSpriteDirectionUpdateHandler = handler
         }
-        setSpriteBillboard(sprite: Sprite, enabled: boolean) {
+        
+setSpriteBillboard(sprite: Sprite, enabled: boolean) {
     this.spriteBillboard[sprite.id] = enabled
-            
+}
+
 setSpriteSolid(sprite: Sprite, solid: boolean) {
     sprite.setFlag(SpriteFlag.Ghost, !solid)
 }
+
 
 }
         drawSprite(spr: Sprite, index: number, transformX: number, transformY: number, myAngle: number) {
