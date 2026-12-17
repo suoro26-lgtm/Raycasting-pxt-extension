@@ -846,9 +846,6 @@ setSpriteBillboard(sprite: Sprite, enabled: boolean) {
 setSpriteSolid(sprite: Sprite, solid: boolean) {
     sprite.setFlag(SpriteFlag.Ghost, !solid)
 }
-
-
-}
         drawSprite(spr: Sprite, index: number, transformX: number, transformY: number, myAngle: number) {
             const spriteScreenX = Math.ceil((SWHalf) * (1 - transformX / transformY)) - this.cameraOffsetX;
             const spriteScreenHalfWidth = Math.idiv((spr._width as any as number) / this.tilemapScaleSize / 2 * this.wallWidthInView, transformY)  //origin: (texSpr.width / 2 << fpx) / transformY / this.fov / 3 * 2 * 4
