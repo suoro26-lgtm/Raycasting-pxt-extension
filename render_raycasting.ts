@@ -51,6 +51,7 @@ namespace Render {
         sprSelf: Sprite
         sprites: Sprite[] = []
         spriteBillboard: boolean[] = []
+        spriteSolid: boolean[] = []
         sprites2D: Sprite[] = []
         spriteParticles: particles.ParticleSource[] = []
         spriteLikes: SpriteLike[] = []
@@ -493,7 +494,7 @@ public getTargetTile(maxDistance: number = 4): tiles.Location {
 private collidesWithSolidSprites(x: number, y: number): boolean {
     for (const spr of this.sprites) {
         // Ignorar sprites que no son sólidos
-        if (spr.flags & SpriteFlag.Ghost) continue
+        if (!this.spriteSolid[spr.id]) continue
 
         const sx = this.sprXFx8(spr)
         const sy = this.sprYFx8(spr)
@@ -887,9 +888,8 @@ ceilingY += ceilingStepY;
 setSpriteBillboard(sprite: Sprite, enabled: boolean) {
     this.spriteBillboard[sprite.id] = enabled
 }
-
 setSpriteSolid(sprite: Sprite, solid: boolean) {
-    sprite.setFlag(SpriteFlag.Ghost, !solid)
+    this.spriteSolid[sprite.id] = solid
 }
         drawSprite(spr: Sprite, index: number, transformX: number, transformY: number, myAngle: number) {
             const spriteScreenX = Math.ceil((SWHalf) * (1 - transformX / transformY)) - this.cameraOffsetX;
