@@ -474,5 +474,15 @@ export function setSpriteCollisionSize(spr: Sprite, width: number, height: numbe
 export function setSpriteBillboard(spr: Sprite, enabled: boolean) {
     raycastingRender.setSpriteBillboard(spr, enabled)
 }
-
+/**
+ * Set the fixed angle (in degrees) of a sprite that is not a billboard.
+ */
+//% blockId=rcRender_setSpriteFixedAngle
+//% block="set sprite %spr=variables_get(mySprite) fixed angle to %angle degrees"
+//% angle.min=0 angle.max=359 angle.defl=0
+//% group="Sprites"
+//% weight=97
+export function setSpriteFixedAngle(spr: Sprite, angle: number) {
+    raycastingRender.setSpriteFixedAngle(spr, angle)
+}
 }
